@@ -5,31 +5,33 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.18</version>
+        <version>4.1.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>gov.nih.ncats</groupId>
     <artifactId>applications</artifactId>
-    <version>3.2.0</version>
+    <version>3.3.0-SNAPSHOT</version>
     <name>applications</name>
     <description>GSRS Application Microservices Spring Boot</description>
     <properties>
         <java.version>8</java.version>
         <with.packaging>war</with.packaging>
         <with.fork>true</with.fork>
-        <spring-cloud.version>2021.0.8</spring-cloud.version>
-        <gsrs.application.version>3.2.0</gsrs.application.version>
-        <gsrs.starter.version>3.2.0</gsrs.starter.version>
-        <log4j2.version>2.17.2</log4j2.version>
-        <jackson.version>2.20.1</jackson.version>
-        <jackson.annotations.version>2.20</jackson.annotations.version>
-        <jackson.databind.version>2.20.1</jackson.databind.version>
+        <spring-cloud.version>2025.1.2</spring-cloud.version>
+        <gsrs.application.version>3.3.0-SNAPSHOT</gsrs.application.version>
+        <gsrs.starter.version>3.3.0-SNAPSHOT</gsrs.starter.version>
+        <log4j2.version>2.22.1</log4j2.version>
+<!-- comment out for now to let springBoot manage the versions
+        <jackson.version>3.1.6</jackson.version>
+        <jackson.databind.version>3.1.6</jackson.databind.version>
+        <jackson.annotations.version>2.22</jackson.annotations.version>
+-->
         <mariadb.version>1.5.7</mariadb.version>
         <mysql.version>8.0.26</mysql.version>
         <oracle-database.version>19.8.0.0</oracle-database.version>
         <postgresql.version>42.7.3</postgresql.version>
-        <!-- TO BE REMOVED IN THE FUTURE -->
-        <gsrs.substance.version>3.2.0</gsrs.substance.version>
+        <!-- TO BE REMOVED -->
+        <gsrs.substance.version>3.3.0-SNAPSHOT</gsrs.substance.version>
     </properties>
 
     <packaging>${with.packaging}</packaging>
@@ -124,6 +126,18 @@
             <artifactId>spring-boot-starter</artifactId>
         </dependency>
 
+<!-- aw not sure if next two deps are needed, trying to debug 
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+       <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
+        </dependency>
+--> 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -158,19 +172,19 @@
         <!-- TODO: these shouldn't be neccessary but currently are, some other libs not trickling in -->
         <!-- START JACKSON libs to refactor -->
         <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
+            <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-core</artifactId>
-            <version>${jackson.version}</version>
+            <!-- version>${jackson.version}</version -->
         </dependency>
         <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
+            <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>${jackson.databind.version}</version>
+            <!-- version>${jackson.databind.version}</version -->
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-annotations</artifactId>
-            <version>${jackson.annotations.version}</version>
+            <!-- version>${jackson.annotations.version}</version -->
         </dependency>
         <!-- end JACKSON libs to refactor -->
     </dependencies>
@@ -188,13 +202,38 @@
     </dependencyManagement>
 
     <build>
+        <defaultGoal>package</defaultGoal>
         <finalName>${project.artifactId}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>4.1.0</version>
+                <executions>
+                    <execution>
+                        <id>build-info</id>
+                        <goals>
+                            <goal>build-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
                 <configuration>
-                    <fork>${with.fork}</fork>
+                    <outputDirectory>target</outputDirectory>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                    <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
             <plugin>
@@ -209,24 +248,45 @@
         </plugins>
     </build>
 
-    <repositories>
-        <repository>
-            <id>central-repo1-maven2</id>
-            <url>https://repo1.maven.org/maven2</url>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
-        <repository>
-            <id>central</id>
-            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-            <releases>
-                <enabled>false</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
-
+	<repositories>
+		<repository>
+			<id>central-repo1-maven2</id>
+			<url>https://repo1.maven.org/maven2</url>
+			<snapshots>
+				<enabled>true</enabled>
+			</snapshots>
+		</repository>
+		<repository>
+			<id>central</id>
+			<url>https://central.sonatype.com/repository/maven-snapshots/</url>
+			<releases>
+				<enabled>false</enabled>
+			</releases>
+			<snapshots>
+				<enabled>true</enabled>
+			</snapshots>
+		</repository>
+		<repository>
+			<id>spring-snapshots</id>
+			<name>Spring Snapshots</name>
+			<url>https://repo.spring.io/snapshot</url>
+			<releases>
+				<enabled>false</enabled>
+			</releases>
+			<snapshots>
+				<enabled>true</enabled>
+			</snapshots>
+		</repository>
+	</repositories>
+	<pluginRepositories>
+		<pluginRepository>
+			<id>spring-snapshots</id>
+			<name>Spring Snapshots</name>
+			<url>https://repo.spring.io/snapshot</url>
+			<releases>
+				<enabled>false</enabled>
+			</releases>
+		</pluginRepository>
+	</pluginRepositories>
 </project>
+

@@ -1,14 +1,9 @@
 package gsrs.config;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import gsrs.config.ConfigurationPropertiesChecker;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cloud.netflix.zuul.filters.Route;
-import org.springframework.cloud.netflix.zuul.filters.RouteLocator;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
@@ -23,10 +18,8 @@ import java.util.LinkedHashMap;
 @Slf4j
 public class GatewayConfigurationServiceInfoController {
 
-    private ObjectMapper mapper = new ObjectMapper();
-
-    @Autowired
-    private RouteLocator routeLocator;
+//    @Autowired
+//    private RouteLocator routeLocator;
 
     // IMPORTANT: There is no admin role restriction here; so probably you will only want to use this
     // in a development situation. Or, if web-accessible or production situations, the most you'd want to
@@ -54,8 +47,10 @@ public class GatewayConfigurationServiceInfoController {
     private ConfigurableEnvironment configurableEnvironment;
 
     // properties api
-    @GetMapping(value="/service-info/api/v1/gateway/@configurationProperties", // fmt=text|json
-    produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.TEXT_PLAIN_VALUE })
+    @GetMapping(
+        value="/service-info/api/v1/gateway/@configurationProperties", // fmt=text|json
+        produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.TEXT_PLAIN_VALUE }
+    )
     public ResponseEntity<?> configurationProperties(@RequestParam(defaultValue = "json") String fmt) {
         LinkedHashMap<String, String> lhm = new LinkedHashMap<>();
         String message = "";
@@ -129,84 +124,84 @@ public class GatewayConfigurationServiceInfoController {
             return ResponseEntity.status(status).body(lhm);
         }
     }
-
-    // routes api
-    @GetMapping(value="/service-info/api/v1/gateway/@processedRouteConfigs", // fmt=text|json
-    produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.TEXT_PLAIN_VALUE })
-    public ResponseEntity<?> processedRouteConfigs(@RequestParam(defaultValue = "json") String fmt) {
-        LinkedHashMap<String, String> lhm = new LinkedHashMap<>();
-        String message = "";
-        HttpStatus status = HttpStatus.OK;
-        if(fmt.equalsIgnoreCase("text")) {
-            MediaType mt = MediaType.valueOf(MediaType.TEXT_PLAIN_VALUE);
-            if(!gatewayProcessedRouteConfigsReportApiEnabled) {
-                message = "Resource not enabled.";
-                status = HttpStatus.FORBIDDEN;
-                return ResponseEntity.status(status).contentType(mt).body(message);
-            }
-            StringBuilder sb = new StringBuilder();
-            sb.append("These are the gateway service's processed route configs.\n");
-            sb.append("\nRoute|id|path|location\n");
-            for (Route route : routeLocator.getRoutes()) {
-                sb.append(String.format("%s|%s|%s|%s\n", "Route:", route.getId(), route.getPath(), route.getLocation()));
-            }
-            return ResponseEntity.status(status).contentType(mt).body(sb.toString());
-        } else {
-            if(!gatewayProcessedRouteConfigsReportApiEnabled) {
-                message = "Resource not enabled.";
-                lhm.put("message", message);
-                status = HttpStatus.FORBIDDEN;
-                return ResponseEntity.status(status).body(lhm);
-            }
-            try {
-                return ResponseEntity.status(200).body(routeLocator.getRoutes());
-            } catch (Exception e) {
-                message = "There was an exception/error when generating response";
-                lhm.put("message", message);
-                status = HttpStatus.INTERNAL_SERVER_ERROR;
-                return ResponseEntity.status(status).body(lhm);
-            }
-        }
-    }
-
-    // routes log
-    @GetMapping(value="/service-info/api/v1/gateway/@logProcessedRouteConfigs",
-    produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.TEXT_PLAIN_VALUE }) // fmt=text|json
-    public ResponseEntity<?> logProcessedRouteConfigs(@RequestParam(defaultValue = "json") String fmt) {
-        LinkedHashMap<String, String> lhm = new LinkedHashMap<>();
-        HttpStatus status = HttpStatus.OK;
-        String message = "";
-        if(!gatewayProcessedRouteConfigsReportLogEnabled) {
-            message = "Resource not enabled.";
-            lhm.put("message", message);
-            status = HttpStatus.FORBIDDEN;
-            return ResponseEntity.status(status).body(lhm);
-        }
-        if(fmt.equalsIgnoreCase("text")) {
-            StringBuilder sb = new StringBuilder();
-            sb.append("These are the gateway service's processed route configs.\n");
-            sb.append("\nRoute|id|path|location\n");
-            for (Route route : routeLocator.getRoutes()) {
-                sb.append(String.format("%s|%s|%s|%s\n", "Route:", route.getId(), route.getPath(), route.getLocation()));
-            }
-            message = "See log for data in text format.";
-            log.info(sb.toString());
-            lhm.put("message", message);
-            return ResponseEntity.status(status).body(lhm);
-        } else {
-            try {
-                String jsonText = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(routeLocator.getRoutes());
-                message = "See log for data in JSON format.";
-                lhm.put("message", message);
-                log.info("These are the gateway service's processed route configs.\n" + jsonText + "\n");
-                return ResponseEntity.status(status).body(lhm);
-            } catch (JsonProcessingException e) {
-                message = "There was an exception/error when generating data in JSON format. See the log.";
-                lhm.put("message", message);
-                log.error(e.getMessage());
-                status = HttpStatus.INTERNAL_SERVER_ERROR;
-                return ResponseEntity.status(status).body(lhm);
-            }
-        }
-    }
+//
+//    // routes api
+//    @GetMapping(value="/service-info/api/v1/gateway/@processedRouteConfigs", // fmt=text|json
+//    produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.TEXT_PLAIN_VALUE })
+//    public ResponseEntity<?> processedRouteConfigs(@RequestParam(defaultValue = "json") String fmt) {
+//        LinkedHashMap<String, String> lhm = new LinkedHashMap<>();
+//        String message = "";
+//        HttpStatus status = HttpStatus.OK;
+//        if(fmt.equalsIgnoreCase("text")) {
+//            MediaType mt = MediaType.valueOf(MediaType.TEXT_PLAIN_VALUE);
+//            if(!gatewayProcessedRouteConfigsReportApiEnabled) {
+//                message = "Resource not enabled.";
+//                status = HttpStatus.FORBIDDEN;
+//                return ResponseEntity.status(status).contentType(mt).body(message);
+//            }
+//            StringBuilder sb = new StringBuilder();
+//            sb.append("These are the gateway service's processed route configs.\n");
+//            sb.append("\nRoute|id|path|location\n");
+//            sb.append(routeLocator.getRoutes().map(r -> {
+//                 return String.format("%s|%s|%s|%s\n", "Route:", r.getId(), r.getPredicate().toString(), r.getUri());
+//             }));
+//            return ResponseEntity.status(status).contentType(mt).body(sb.toString());
+//        } else {
+//            if(!gatewayProcessedRouteConfigsReportApiEnabled) {
+//                message = "Resource not enabled.";
+//                lhm.put("message", message);
+//                status = HttpStatus.FORBIDDEN;
+//                return ResponseEntity.status(status).body(lhm);
+//            }
+//            try {
+//                return ResponseEntity.status(200).body(routeLocator.getRoutes());
+//            } catch (Exception e) {
+//                message = "There was an exception/error when generating response";
+//                lhm.put("message", message);
+//                status = HttpStatus.INTERNAL_SERVER_ERROR;
+//                return ResponseEntity.status(status).body(lhm);
+//            }
+//        }
+//    }
+//
+//    // routes log
+//    @GetMapping(value="/service-info/api/v1/gateway/@logProcessedRouteConfigs",
+//    produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.TEXT_PLAIN_VALUE }) // fmt=text|json
+//    public ResponseEntity<?> logProcessedRouteConfigs(@RequestParam(defaultValue = "json") String fmt) {
+//        LinkedHashMap<String, String> lhm = new LinkedHashMap<>();
+//        HttpStatus status = HttpStatus.OK;
+//        String message = "";
+//        if(!gatewayProcessedRouteConfigsReportLogEnabled) {
+//            message = "Resource not enabled.";
+//            lhm.put("message", message);
+//            status = HttpStatus.FORBIDDEN;
+//            return ResponseEntity.status(status).body(lhm);
+//        }
+//        if(fmt.equalsIgnoreCase("text")) {
+//            StringBuilder sb = new StringBuilder();
+//            sb.append("These are the gateway service's processed route configs.\n");
+//            sb.append("\nRoute|id|path|location\n");
+//            sb.append(routeLocator.getRoutes().map(r -> {
+//                return String.format("%s|%s|%s|%s\n", "Route:", r.getId(), r.getPredicate().toString(), r.getUri());
+//            }));
+//            message = "See log for data in text format.";
+//            log.info(sb.toString());
+//            lhm.put("message", message);
+//            return ResponseEntity.status(status).body(lhm);
+//        } else {
+//            try {
+//                String jsonText = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(routeLocator.getRoutes());
+//                message = "See log for data in JSON format.";
+//                lhm.put("message", message);
+//                log.info("These are the gateway service's processed route configs.\n" + jsonText + "\n");
+//                return ResponseEntity.status(status).body(lhm);
+//            } catch (JsonProcessingException e) {
+//                message = "There was an exception/error when generating data in JSON format. See the log.";
+//                lhm.put("message", message);
+//                log.error(e.getMessage());
+//                status = HttpStatus.INTERNAL_SERVER_ERROR;
+//                return ResponseEntity.status(status).body(lhm);
+//            }
+//        }
+//    }
 }

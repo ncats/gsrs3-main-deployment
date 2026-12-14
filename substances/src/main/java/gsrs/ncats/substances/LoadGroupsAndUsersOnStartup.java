@@ -1,6 +1,5 @@
 package gsrs.ncats.substances;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import gsrs.module.substance.SubstanceEntityService;
 import gsrs.module.substance.repository.SubstanceRepository;
 import gsrs.repository.DBGSRSVersionRepository;
@@ -24,10 +23,10 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
+import jakarta.persistence.EntityManager;
+import tools.jackson.databind.json.JsonMapper;
 
-import javax.persistence.EntityManager;
 import java.io.BufferedReader;
 import java.io.FileInputStream;
 import java.io.InputStreamReader;
@@ -42,7 +41,8 @@ import java.util.zip.GZIPInputStream;
 @Component
 public class LoadGroupsAndUsersOnStartup implements ApplicationRunner {
 
-
+    @Autowired
+    private PrivilegeService privilegeService;
 
 //    @Autowired
 //    GsrsValidatorFactory validationFactory;
@@ -144,7 +144,7 @@ public class LoadGroupsAndUsersOnStartup implements ApplicationRunner {
             try(BufferedReader reader = new BufferedReader(new InputStreamReader(new GZIPInputStream(new FileInputStream(pathToLoadFile))))){
                 String line;
                 Pattern sep = Pattern.compile("\t");
-                ObjectMapper mapper = new ObjectMapper();
+                JsonMapper mapper = JsonMapper.builderWithJackson2Defaults().build();
                 int i=0;
                 while( (line = reader.readLine())!=null){
                     String[] cols = sep.split(line);

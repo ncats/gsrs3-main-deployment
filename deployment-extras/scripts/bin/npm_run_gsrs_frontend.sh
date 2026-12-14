@@ -15,5 +15,6 @@
 #    GATEWAY_FRONTEND_ROUTE_URL="http://localhost:4200"
 # ==== 
 
-GSRS_UI_RUN_RECIPE=${GSRS_UI_RUN_RECIPE:-'start:fda:local'}
+# This is for GSRSv3.3.0 using the GSRSFrontend development branch; The recipe may change in the near future.
+GSRS_UI_RUN_RECIPE=${GSRS_UI_RUN_RECIPE:-'start:fda:local4x'}
 npm run $GSRS_UI_RUN_RECIPE

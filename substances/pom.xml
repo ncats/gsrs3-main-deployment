@@ -5,26 +5,25 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.18</version>
+        <version>4.1.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>gov.nih.ncats</groupId>
     <artifactId>substances</artifactId>
-    <version>3.2.0</version>
+    <version>3.3.0-SNAPSHOT</version>
 
     <name>substances</name>
     <description>Demo project for Spring Boot</description>
+
     <properties>
-        <java.version>8</java.version>
+        <java.version>17</java.version>
         <with.packaging>war</with.packaging>
         <with.fork>true</with.fork>
-        <spring-cloud.version>2021.0.8</spring-cloud.version>
-        <gsrs.substance.version>3.2.0</gsrs.substance.version>
-        <gsrs.starter.version>3.2.0</gsrs.starter.version>
-        <log4j2.version>2.17.2</log4j2.version>
-        <jackson.version>2.20.1</jackson.version>
-        <jackson.annotations.version>2.20</jackson.annotations.version>
-        <jackson.databind.version>2.20.1</jackson.databind.version>
+        <spring-cloud.version>2025.1.2</spring-cloud.version>
+        <gsrs.substance.version>3.3.0-SNAPSHOT</gsrs.substance.version>
+        <gsrs.starter.version>3.3.0-SNAPSHOT</gsrs.starter.version>
+        <log4j2.version>2.22.1</log4j2.version>
+        
         <mariadb.version>1.5.7</mariadb.version>
         <mysql.version>8.0.26</mysql.version>
         <oracle-database.version>19.8.0.0</oracle-database.version>
@@ -58,7 +57,7 @@
                 <dependency>
                     <groupId>gov.nih.ncats</groupId>
                     <artifactId>molwitch-cdk</artifactId>
-                    <version>1.0.24</version>
+                    <version>1.0.27</version>
                 </dependency>
             </dependencies>
         </profile>
@@ -133,6 +132,65 @@
                 </dependency>
             </dependencies>
         </profile>
+
+        <!--
+            Use this profile when packaging a War file for an external Tomcat.
+            The default build keeps embedded Tomcat for local development.
+            When specifying one profile with -P, you will need to specify all
+            profiles you want to be active, even if activeByDefault is true
+            for those profiles. If you specify not profiles with -P, then 
+            all profiles that are set to active will be implemented in the
+            build. See the substances/build.sh file for an example.
+        -->
+        <profile>
+            <id>single-tomcat</id>
+            <dependencies>
+                <!-- Do not bring embedded Tomcat in through starter-web. -->
+                <dependency>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-web</artifactId>
+                    <exclusions>
+                        <exclusion>
+                            <groupId>org.springframework.boot</groupId>
+                            <artifactId>spring-boot-starter-tomcat</artifactId>
+                        </exclusion>
+                    </exclusions>
+                </dependency>
+                <dependency>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-tomcat</artifactId>
+                    <scope>provided</scope>
+                    <exclusions>
+                        <exclusion>
+                            <groupId>org.apache.tomcat.embed</groupId>
+                            <artifactId>tomcat-embed-core</artifactId>
+                        </exclusion>
+                        <exclusion>
+                            <groupId>jakarta.annotation</groupId>
+                            <artifactId>jakarta.annotation-api</artifactId>
+                        </exclusion>
+                    </exclusions>
+                </dependency>
+                <dependency>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-web-server</artifactId>
+                </dependency>
+                <dependency>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-tomcat</artifactId>
+                    <exclusions>
+                        <exclusion>
+                            <groupId>org.apache.tomcat.embed</groupId>
+                            <artifactId>tomcat-embed-core</artifactId>
+                        </exclusion>
+                        <exclusion>
+                            <groupId>jakarta.annotation</groupId>
+                            <artifactId>jakarta.annotation-api</artifactId>
+                        </exclusion>
+                    </exclusions>
+                </dependency>
+            </dependencies>
+        </profile>
     </profiles>
     <dependencies>
         <dependency>
@@ -140,6 +198,12 @@
             <artifactId>gsrs-module-substances-spring-boot-starter</artifactId>
             <version>${gsrs.substance.version}</version>
         </dependency>
+        <dependency>
+            <groupId>gov.nih.ncats</groupId>
+            <artifactId>gsrs-core-entities</artifactId>
+            <version>${gsrs.starter.version}</version>
+        </dependency>
+
         <dependency>
             <groupId>gov.nih.ncats</groupId>
             <artifactId>gsrs-controlled-vocabulary</artifactId>
@@ -162,7 +226,6 @@
 -->
 <!-- FDA specific extra pieces like exporters, validators, etc -->
 <!-- ######################################################### -->
-            
 
         <dependency>
             <groupId>gov.nih.ncats</groupId>
@@ -202,10 +265,10 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
-        <dependency>
+        <!-- dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
-        </dependency>
+        </dependency -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
@@ -221,25 +284,11 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
-        <!-- TODO: these shouldn't be necessary but currently are, some other libs not trickling in -->
-<!-- START JACKSON libs to refactor -->
         <dependency>
-		<groupId>com.fasterxml.jackson.core</groupId>
-		<artifactId>jackson-core</artifactId>
-		<version>${jackson.version}</version>
-	</dependency>
-	 <dependency>
-		<groupId>com.fasterxml.jackson.core</groupId>
-		<artifactId>jackson-databind</artifactId>
-		<version>${jackson.databind.version}</version>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
         </dependency>
-        <dependency>
-		<groupId>com.fasterxml.jackson.core</groupId>
-		<artifactId>jackson-annotations</artifactId>
-		<version>${jackson.annotations.version}</version>
-        </dependency>
-
-<!-- end JACKSON libs to refactor -->
 		<dependency>
 			<groupId>commons-io</groupId>
 			<artifactId>commons-io</artifactId>
@@ -259,14 +308,13 @@
     </dependencyManagement>
 
     <build>
+        <defaultGoal>package</defaultGoal>
         <finalName>${project.artifactId}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration>
-                    <fork>${with.fork}</fork>
-                </configuration>
+                <version>4.1.0</version>
                 <executions>
                     <execution>
                         <id>build-info</id>
@@ -275,6 +323,24 @@
                         </goals>
                     </execution>
                 </executions>
+                <configuration>
+                    <outputDirectory>target</outputDirectory>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                    <encoding>UTF-8</encoding>
+                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.sonatype.central</groupId>
@@ -306,6 +372,26 @@
                 <enabled>true</enabled>
             </snapshots>
         </repository>
+        <repository>
+            <id>spring-snapshots</id>
+            <name>Spring Snapshots</name>
+            <url>https://repo.spring.io/snapshot</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
     </repositories>
-
+    <pluginRepositories>
+        <pluginRepository>
+            <id>spring-snapshots</id>
+            <name>Spring Snapshots</name>
+            <url>https://repo.spring.io/snapshot</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+        </pluginRepository>
+    </pluginRepositories>
 </project>

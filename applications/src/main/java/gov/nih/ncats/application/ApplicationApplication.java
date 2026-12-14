@@ -1,14 +1,13 @@
 package gov.nih.ncats.application;
 
+import ix.core.search.bulk.EnableBulkSearch;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.context.annotation.Bean;
-import org.springframework.scheduling.annotation.EnableAsync;
+import org.springframework.context.annotation.Primary;
+import org.springframework.core.task.SimpleAsyncTaskExecutor;
 import org.springframework.scheduling.annotation.EnableScheduling;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 
 import gov.hhs.gsrs.application.ApplicationDataSourceConfig;
 import gov.hhs.gsrs.application.application.EnableApplication;
@@ -50,27 +49,21 @@ import gsrs.EnableGsrsScheduler;
 @EnableGsrsScheduler
 @EnableScheduling
 @EnableGsrsBackup
+@EnableBulkSearch
+
 //@EnableAsync
 
 public class ApplicationApplication {
+	// #### Temporary, need a better way to set the Bean associated with TaskExecutor  ... there are 2 beans from spring boot code getting populuated,
+	// Not sure which one to use, but this helped make the substances service work without the 2 bean error.
+	@Bean
+	@Primary
+	public SimpleAsyncTaskExecutor getTheExecutor(){
+		return new SimpleAsyncTaskExecutor();
+	}
 
 	public static void main(String[] args) {
 		SpringApplication.run(ApplicationApplication.class, args);
-	}
-
-	@Bean
-	public WebMvcConfigurer corsConfigurer() {
-		return new WebMvcConfigurerAdapter() {
-			@Override
-			public void addCorsMappings(CorsRegistry registry) {
-				registry.addMapping("/**")
-                      //  .allowedOrigins("http://localhost:4200")
-                        .allowedMethods("GET", "PUT", "POST", "PATCH", "DELETE", "OPTIONS")
-                        .allowedHeaders("origin", "Content-Type", "Authorization", "Accept", "Accept-Language", "X-Authorization", "X-Requested-With", "auth-username", "auth-password", "auth-token", "auth-key", "auth-token")
-                        .allowCredentials(false).maxAge(300);
-
-			}
-		};
 	}
 }
 

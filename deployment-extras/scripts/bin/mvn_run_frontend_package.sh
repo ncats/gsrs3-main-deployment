@@ -24,12 +24,13 @@
 
 # To run the tagged version use something like this in your terminal session:
 # export FRONTEND_TAG='GSRSv3.1.2PUB'
+# export FRONTEND_TAG='my_feature'
 
 USE_SUDO=${USE_SUDO:-''}
 MVN_COMMAND=${MVN_COMMAND:-./mvnw}
-NPM_SCRIPT_NAME=${NPM_SCRIPT_NAME:-'build:gsrs:prod'}
-FRONTEND_TAG=${FRONTEND_TAG:-development_3.0}
-FRONTEND_NODE_VERSION=${FRONTEND_NODE_VERSION:-'v25.2.0'}
+NPM_SCRIPT_NAME=${NPM_SCRIPT_NAME:-'build:fda:prod'}
+FRONTEND_TAG=${FRONTEND_TAG:-development}
+FRONTEND_NODE_VERSION=${FRONTEND_NODE_VERSION:-'v20.19.0'}
 FRONTEND_PLUGIN_VERSION=${FRONTEND_PLUGIN_VERSION:-'1.15.4'}
 FRONTEND_USE_VISUALIZER=${FRONTEND_USE_VISUALIZER:-'without.visualizer'}
 

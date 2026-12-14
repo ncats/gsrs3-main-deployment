@@ -9,7 +9,7 @@
 
 INDEXER_BASE_URL=${INDEXER_BASE_URL:-'http://localhost:8081/ginas/app'}
 INDEXER_AUTH_H1=${INDEXER_AUTH_H1:-'auth-username: admin'} 
-INDEXER_AUTH_H2=${INDXER_AUTH_H2:-'auth-password: admin'} 
+INDEXER_AUTH_H2=${INDEXER_AUTH_H2:-'auth-password: XXXXXX'} 
 INDEXER_DEBUG=${INDEXER_DEBUG:-"FALSE"}
 INDEXER_USE_SILENT=${INDEXER_USE_SILENT:-'TRUE'}
 INDEXER_SLEEPTIME=${INDEXER_SLEEPTIME:-'5'}
@@ -22,7 +22,7 @@ if [[ $INDEXER_USE_SILENT = "TRUE" ]]; then
 fi
 
 if [[ $INDEXER_DEBUG = "TRUE" ]]; then
-    echo "INDEXER_BASE_URL: INDEXER__BASE_URL"
+    echo "INDEXER_BASE_URL: $INDEXER_BASE_URL"
     echo "INDEXER_AUTH_H1: $INDEXER_AUTH_H1"
     echo "INDEXER_AUTH_H2: $INDEXER_AUTH_H2"
     echo "INDEXER_DEBUG: $INDEXER_DEBUG"
@@ -55,7 +55,7 @@ elif [[ $service = "impurities" ]]; then
     sleep $INDEXER_SLEEPTIME 
 elif [[ $service = "invitro-pharmacology" ]]; then
     echo "Indexing $service"
-    curl $silent -X POST -H "$INDEXER_AUTH_H1" -H "$INDEXER_AUTH_H2" -i $INDEXER_BASE_URL/api/v1/invitrophamacology/@reindex?wipeIndex=true & disown
+    curl $silent -X POST -H "$INDEXER_AUTH_H1" -H "$INDEXER_AUTH_H2" -i $INDEXER_BASE_URL/api/v1/invitropharmacology/@reindex?wipeIndex=true & disown
     sleep $INDEXER_SLEEPTIME 
 elif [[ $service = "products" ]]; then
     echo "Indexing $service"

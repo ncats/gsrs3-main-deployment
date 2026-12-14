@@ -5,6 +5,9 @@ import org.hibernate.type.descriptor.sql.BinaryTypeDescriptor;
 import org.hibernate.type.descriptor.sql.LongVarcharTypeDescriptor;
 import org.hibernate.type.descriptor.sql.SqlTypeDescriptor;
 
+SB 3x __aw__ no longer working with SB 3x
+
+
 /*
 Designed by Tyler Peryea
 */

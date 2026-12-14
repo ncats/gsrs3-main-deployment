@@ -5,27 +5,27 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.18</version>
+        <version>4.1.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>gov.nih.ncats</groupId>
     <artifactId>frontend</artifactId>
-    <version>3.2.0</version>
+    <version>3.3.0-SNAPSHOT</version>
     <name>frontend</name>
     <description>GSRS 3 frontend</description>
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>17</java.version>
         <with.packaging>war</with.packaging>
         <with.fork>true</with.fork>
-        <spring-cloud.version>2021.0.8</spring-cloud.version>
-        <gsrs.starter.version>3.2.0</gsrs.starter.version>
+        <spring-cloud.version>2025.1.2</spring-cloud.version>
+        <gsrs.starter.version>3.3.0-SNAPSHOT</gsrs.starter.version>
         <ncats-common.version>0.3.6</ncats-common.version>
-        <gsrs-services-common.version>1.0</gsrs-services-common.version>
+        <gsrs-services-common.version>1.2-SNAPSHOT</gsrs-services-common.version>
         <gateway.host>http://localhost:8080</gateway.host>
         <frontend.plugin.version>1.15.4</frontend.plugin.version>
-        <node.version>v25.2.0</node.version>
+        <node.version>v20.19.0</node.version>
         <npm.script.name>build:fda:prod</npm.script.name>
-        <log4j2.version>2.17.2</log4j2.version>
+        <log4j2.version>2.22.1</log4j2.version>
         <frontend.repo>https://github.com/ncats/GSRSFrontend</frontend.repo>
         <frontend.tag>GSRSv${project.version}PUB</frontend.tag>
         <without.visualizer>false</without.visualizer>
@@ -48,20 +48,45 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
-        <dependency>
+        <!-- dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-tomcat</artifactId>
             <scope>provided</scope>
-        </dependency>
+        </dependency -->
+
+        <!-- dependency>
+        <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency -->
+        <!-- dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-zookeeper-config</artifactId>
+        </dependency -->
+        <!-- dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-zookeeper-discovery</artifactId>
+        </dependency -->
+        <!-- dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-feign</artifactId>
+            <version>1.4.7.RELEASE</version>
+        </dependency -->
+
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
-        </dependency>
+        <!-- dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-cache</artifactId>
+        </dependency -->
+        <!-- dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId>
+            <artifactId>caffeine</artifactId>
+            <version>3.1.8</version>
+        </dependency -->
         <dependency>
             <groupId>com.github.zeldigas</groupId>
             <artifactId>spring-hocon-property-source</artifactId>
@@ -77,7 +102,6 @@
             <artifactId>gsrs-basic-service-utilities</artifactId>
             <version>${gsrs-services-common.version}</version>
         </dependency>
-
     </dependencies>
     <dependencyManagement>
         <dependencies>
@@ -91,26 +115,6 @@
         </dependencies>
     </dependencyManagement>
 
-    <repositories>
-        <repository>
-            <id>central-repo1-maven2</id>
-            <url>https://repo1.maven.org/maven2</url>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
-        <repository>
-            <id>central</id>
-            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-            <releases>
-                <enabled>false</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
-
     <distributionManagement>
         <snapshotRepository>
             <id>central</id>
@@ -121,15 +125,38 @@
             <url>https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/</url>
         </repository>
     </distributionManagement>
-
     <build>
+        <defaultGoal>package</defaultGoal>
         <finalName>${project.artifactId}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>4.1.0</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
                 <configuration>
-                    <fork>${with.fork}</fork>
+                    <outputDirectory>target</outputDirectory>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                    <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
             <plugin>
@@ -141,6 +168,8 @@
                     <publishingServerId>central</publishingServerId>
                 </configuration>
             </plugin>
+
+            <!-- automation-start -->
             <plugin>
                 <groupId>com.github.eirslett</groupId>
                 <artifactId>frontend-maven-plugin</artifactId>
@@ -171,7 +200,7 @@
                         </goals>
                         <configuration>
                             <skip>${node.disable}</skip>
-                            <arguments>install</arguments>
+                            <arguments>install --legacy-peer-deps</arguments>
                         </configuration>
                     </execution>
                     <execution>
@@ -262,13 +291,13 @@
                                 <zipfrontendbin unless:set="frontend.zip.exists"/>
                                 <getfrontend src="${frontend.repo}/archive/refs/tags/${frontend.tag}.zip"/>
                                 <getfrontend src="${frontend.repo}/archive/${frontend.tag}.zip"/>
-                                <getfrontend src="${frontend.repo}/archive/refs/heads/development_3.0.zip"/>
+                                <getfrontend src="${frontend.repo}/archive/refs/heads/master.zip"/>
                                 <unzip src="${project.build.directory}/frontend.zip" dest="${project.build.directory}"/>
                                 <delete file="${project.build.directory}/frontend.zip"/>
                                 <move file="${project.build.directory}/dist" tofile="${project.build.directory}/GSRSFrontend" failonerror="false" quiet="true"/>
                                 <move file="${project.build.directory}/GSRSFrontend/browser" tofile="${project.build.directory}/GSRSFrontend/dist/browser" failonerror="false" quiet="true"/>
                                 <move file="${project.build.directory}/GSRSFrontend-${frontend.tag}" tofile="${project.build.directory}/GSRSFrontend" failonerror="false" quiet="true"/>
-                                <move file="${project.build.directory}/GSRSFrontend-development_3.0" tofile="${project.build.directory}/GSRSFrontend" failonerror="false" quiet="true"/>
+                                <move file="${project.build.directory}/GSRSFrontend-master" tofile="${project.build.directory}/GSRSFrontend" failonerror="false" quiet="true"/>
                                 <delete file="${project.build.directory}/GSRSFrontend/package-lock.json"/>
                                 <condition property="node.disable" value="true" else="false">
                                     <available file="${project.build.directory}/GSRSFrontend/dist/browser" type="dir" property="node.disable"/>
@@ -329,6 +358,48 @@
                     </execution>
                 </executions>
             </plugin>
+            <!-- automation-end -->
+
         </plugins>
     </build>
+    <repositories>
+        <repository>
+            <id>central-repo1-maven2</id>
+            <url>https://repo1.maven.org/maven2</url>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>central</id>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>spring-snapshots</id>
+            <name>Spring Snapshots</name>
+            <url>https://repo.spring.io/snapshot</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+    <pluginRepositories>
+        <pluginRepository>
+            <id>spring-snapshots</id>
+            <name>Spring Snapshots</name>
+            <url>https://repo.spring.io/snapshot</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+        </pluginRepository>
+    </pluginRepositories>
 </project>

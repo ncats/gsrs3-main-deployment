@@ -1,6 +1,5 @@
 package gsrs.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +31,6 @@ public class NoEntityConfigurationServiceInfoController {
     // The reason we don't have an admin role check is because the gateway does not fully
     // import the gsrs-spring-starter module.
 
-    private ObjectMapper mapper = new ObjectMapper();
 
     @Value("#{new Boolean('${gsrs.services.config.properties.report.api.enabled:false}')}")
     private boolean propertiesReportApiEnabled;

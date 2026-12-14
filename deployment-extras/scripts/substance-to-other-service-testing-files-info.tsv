@@ -27,15 +27,14 @@ repSomeExtraSubstances.gsrs	n/a	c9ae65a1-a34e-4457-a0c7-546781cb80aa	Nucleic aci
 repSomeExtraSubstances.gsrs	n/a	8d4a4847-5a62-4c91-8614-9038428429da	n/a	ETHYL MORINGATE	
 repSomeExtraSubstances.gsrs	n/a	af0f67a8-3dbb-48e3-9b51-09446aca1461	n/a	SILICIFIED MICROCRYSTALLINE CELLULOSE (125 .MICRO.M, HIGH-DENSITY)	
 repSomeExtraSubstances.gsrs	n/a	bea94a27-7fc2-443d-acde-0d647279df98	chemical	BETA CAROTENE	
-repSomeSubstancesStructurallyDiverse.gsrs	n/a	00703a89-df04-4ad4-8d29-ffc8ac02b881	concept	MUSA X PARADISIACA FLOWER WATER
-repSomeSubstancesStructurallyDiverse.gsrs	n/a	1958d266-df5c-4da5-b792-ca84564aa686	structurallyDiverse	Musa × paradisiaca whole
-repSomeSubstancesStructurallyDiverse.gsrs	n/a	73cad4cc-ece2-4a49-8ca3-03f54ff0ba7f	concept	MUSA SAPIENTUM (BANANA) PEEL EXTRACT
-repSomeSubstancesStructurallyDiverse.gsrs	n/a	7a451d23-0a05-4742-8a84-c4aff9f73b08	structurallyDiverse	BANANA
-repSomeSubstancesStructurallyDiverse.gsrs	n/a	94647c92-3ca1-4189-83b1-3de4eb492200	structurallyDiverse	BANANA PEEL
-repSomeSubstancesStructurallyDiverse.gsrs	n/a	9c813351-1f49-4d27-ab64-180809c863a7	concept	MUSA SAPIENTUM (BANANA) FLOWER EXTRACT
-repSomeSubstancesStructurallyDiverse.gsrs	n/a	abcd4c2d-1aa4-447f-92f4-58c8594082d1	structurallyDiverse	BANANA LEAF
-repSomeSubstancesStructurallyDiverse.gsrs	n/a	b84b26a8-7cc6-4ac0-8949-7af26320e394	structurallyDiverse	MUSA X PARADISIACA FLOWER
-repSomeSubstancesStructurallyDiverse.gsrs	n/a	dc12f13d-38dc-483d-a426-7f7f003b50e8	structurallyDiverse	MUSA X PARADISIACA FLOWER OIL
+repSomeSubstancesStructurallyDiverse.gsrs	n/a	00703a89-df04-4ad4-8d29-ffc8ac02b881	concept	MUSA X PARADISIACA FLOWER WATER	
+repSomeSubstancesStructurallyDiverse.gsrs	n/a	1958d266-df5c-4da5-b792-ca84564aa686	structurallyDiverse	Musa × paradisiaca whole	
+repSomeSubstancesStructurallyDiverse.gsrs	n/a	73cad4cc-ece2-4a49-8ca3-03f54ff0ba7f	concept	MUSA SAPIENTUM (BANANA) PEEL EXTRACT	
+repSomeSubstancesStructurallyDiverse.gsrs	n/a	7a451d23-0a05-4742-8a84-c4aff9f73b08	structurallyDiverse	BANANA	
+repSomeSubstancesStructurallyDiverse.gsrs	n/a	94647c92-3ca1-4189-83b1-3de4eb492200	structurallyDiverse	BANANA PEEL	
+repSomeSubstancesStructurallyDiverse.gsrs	n/a	abcd4c2d-1aa4-447f-92f4-58c8594082d1	structurallyDiverse	BANANA LEAF	
+repSomeSubstancesStructurallyDiverse.gsrs	n/a	b84b26a8-7cc6-4ac0-8949-7af26320e394	structurallyDiverse	MUSA X PARADISIACA FLOWER	
+repSomeSubstancesStructurallyDiverse.gsrs	n/a	dc12f13d-38dc-483d-a426-7f7f003b50e8	structurallyDiverse	MUSA X PARADISIACA FLOWER OIL	
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	15b17649-a8ba-4984-893c-1e011b2b8424	chemical	MOXIDECTIN	
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	275c30be-1f17-480d-83fa-ade961a73973	chemical	NITENPYRAM	
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	2b022b36-8788-49b5-afe5-ddef395a7898	chemical	CEFOPERAZONE	
@@ -45,13 +44,13 @@ repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	57da6119-3bc3
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	6604fb75-273b-4596-98c3-a3a55bc32006	chemical	ZOLAZEPAM	
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	7443424c-fc41-491a-986c-b7d81f8dee4b	chemical	GRAPIPRANT	
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	7bfba404-14d2-4ac6-89e6-b062ec66a8c1	chemical	DAPTOMYCIN	
-repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	7d0b6fc4-6450-491c-b9f9-158a16506f98	chemical	MICONAZOLE NITRATE	
+repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	017ff6f1-22df-4e4c-92f0-00264e0f4910	chemical	MICONAZOLE NITRATE	
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	7d345cd2-dcc5-49e0-b01c-be2bf6058a8b	chemical	BENZTROPINE	
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	8276051a-ea8a-4fef-9f8b-2bae7005133d	chemical	CEFAZOLIN	
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	918c21d2-987c-4d99-a63e-1a1bda2e421e	chemical	MODAFINIL	
-repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	b5be5c51-6eff-4971-8ad1-308638b8dbca	chemical	TILMICOSIN PHOSPHATE	
+repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	253bc0bb-9451-44c6-afe8-34e792417bd6	chemical	TILMICOSIN PHOSPHATE	
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	cc9515f8-7bd7-4561-877b-1ecbad9becd6	chemical	CARGLUMIC ACID	
-repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	d4663ac7-5a86-4a31-8e79-f229ef1e7f5f	chemical	ASPIRIN	
+repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	a05ec20c-8fe2-4e02-ba7f-df69e5e30248	chemical	ASPIRIN	
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	e38c7a42-58ad-4c0e-ae82-c755242cff99	chemical	INGENOL MEBUTATE	
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	ea994628-467a-43a9-9899-9592af4d9ff9	chemical	EXEMESTANE	
 repSomeSubstancesInAdverseEvents.gsrs	repSomeAdverseEvents.sql.txt	ec788139-7e33-4643-b066-433aea90f7ba	chemical	CINITAPRIDE	
@@ -83,6 +82,11 @@ repSomeSubstancesInClinicalTrialsUS.gsrs	repSomeClinicalTrialsUS.gsrs	b41b2c3b-b
 repSomeSubstancesInClinicalTrialsUS.gsrs	repSomeClinicalTrialsUS.gsrs	d0c92950-0bc8-481d-b8f5-ebc6a43522f8	chemical	IDARUBICIN	
 repSomeSubstancesInClinicalTrialsUS.gsrs	repSomeClinicalTrialsUS.gsrs	d65c6187-4edf-4a52-9a1e-924357c76634	protein	ANAKINRA	
 repSomeSubstancesInClinicalTrialsUS.gsrs	repSomeClinicalTrialsUS.gsrs	d7211797-c63e-4fb3-811f-c57b6a5e1146	chemical	DAUNORUBICIN	
+repSomeSubstancesInImpurities.gsrs	repSomeImpurities.gsrs	f10e9236-3789-4d8a-9dca-bf3fe4c9627b	chemical	Aspirin lysine	
+repSomeSubstancesInImpurities.gsrs	repSomeImpurities.gsrs	a0e321a6-a5ed-4b3a-ab6e-a5481e5b82a6	chemical	ERYTHRITYL TETRANITRATE	
+repSomeSubstancesInImpurities.gsrs	repSomeImpurities.gsrs	74ad7d18-0399-42f1-8b33-a6cc954f509f	chemical	PHYTATE SODIUM	
+repSomeSubstancesInImpurities.gsrs	repSomeImpurities.gsrs	7acef928-166f-441e-97f4-5a456536f061	chemical	Potassium	
+repSomeSubstancesInImpurities.gsrs	repSomeImpurities.gsrs	479e2aac-fcc1-4d8e-bf48-2c3dbbdbaae3	chemical	POTASSIUM ASPARTATE	
 repSomeSubstancesInProducts.gsrs	repSomeProducts.gsrs	8250e29d-2992-4389-996f-2cfcbecfed8f	chemical	SODIUM LAURYL SULFATE	
 repSomeSubstancesInProducts.gsrs	repSomeProducts.gsrs	c3207cc5-3231-44cd-a3f2-392ad295a57b	chemical	MANNITOL	
 repSomeSubstancesInProducts.gsrs	repSomeProducts.gsrs	1730a448-7562-4c3a-bad7-c25333ac2a95	chemical	LACTOSE MONOHYDRATE	
