@@ -4,7 +4,6 @@
 ## IMPORTANT NOTES: Recent changes
 
 - We have changed default Github repository branch names and procedures. See this [document](./docs/common-GSRS-repositories-and-branches.md) for details. 
-- In the upcoming version (3.3.0) the Angular UI will use version 21  
 
 ## IMPORTANT NOTES: 3.3.0 Prerelease
 
