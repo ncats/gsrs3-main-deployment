@@ -10,9 +10,10 @@ import org.springframework.web.servlet.resource.PathResourceResolver;
 
 import java.io.IOException;
 
+
 @Configuration
 public class MvcConfiguration implements WebMvcConfigurer {
-    private static final String prefix = "ginas/app/beta/";
+    private static final String prefix = "ginas/app/ui/";
     
     public MvcConfiguration(){
     }

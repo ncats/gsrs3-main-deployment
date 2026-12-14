@@ -3,13 +3,23 @@
 
 ## IMPORTANT NOTES: Recent changes
 
-- We have changed default Github repository branch names and procedures. See this [document](https://github.com/ncats/gsrs3-main-deployment/blob/main/docs/common-GSRS-repositories-and-branches.md) for details. 
-- In the upcoming version (3.3.0) the Angular UI will use version 21  
+- We have changed default Github repository branch names and procedures. See this [document](./docs/common-GSRS-repositories-and-branches.md) for details. 
 
-## IMPORTANT NOTES: 3.2.0 Release
+## IMPORTANT NOTES: 3.3.0 Prerelease
 
-- The Frontend Angular UI now uses Angular version 20.  
-- There are significant changes to user roles. See [SECTION 5](#section-5-user-roles-in-gsrs) below.
+- Prerelease updated: 12/11/2026 (Alpha1)
+- GSRS modules have not been published to Maven. At this point you need to build them from Github.
+-  Use the `development` branches of those modules when you build them.
+- The Frontend Angular UI now uses Angular version 21.
+    - See this file [file](./deployment-extras/scripts/bin/npm_run_gsrs_frontend.sh) on how to run in development mode.
+    - Alternatively, see this [first file)](./deployment-extras/scripts/bin/mvn_run_frontend_package.sh) on how to package the service locally; and this [second file](./deployment-extras/scripts/bin/mvn_run_frontend_war.sh) on how to run the service locally. 
+
+// ============ //
+
+**The documentation below is for 3.2.0** 
+
+## IMPORTANT NOTES: 3.2.0 release
+- There were significant changes to user roles in 3.2.0. See [SECTION 5](#section-5-user-roles-in-gsrs) below.
 
 ## SECTION O: Basics
 

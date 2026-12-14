@@ -21,13 +21,15 @@
 
 USE_SUDO=${USE_SUDO:-''}
 CLASS_PATH_SEPARATOR=${CLASS_PATH_SEPARATOR:-':'}
-WAR_LAUNCHER_TYPE=${WAR_LAUNCHER_TYPE:-'2x'}
+WAR_LAUNCHER_TYPE=${WAR_LAUNCHER_TYPE:-'4x'}
 FRONTEND_BIN_CLASSES_DIR=${FRONTEND_BIN_CLASSES_DIR:-'../../frontend-bin/classes'}
 FRONTEND_PORT=${FRONTEND_PORT:-8082}
 
 if [ "$WAR_LAUNCHER_TYPE" == "2x" ]; then
    WAR_LAUNCHER='org.springframework.boot.loader.WarLauncher'
 elif [ "$WAR_LAUNCHER_TYPE" == "3x" ]; then
+   WAR_LAUNCHER='org.springframework.boot.loader.launch.WarLauncher'
+elif [ "$WAR_LAUNCHER_TYPE" == "4x" ]; then
    WAR_LAUNCHER='org.springframework.boot.loader.launch.WarLauncher'
 else 
    echo "Error! WAR_LAUNCHER_TYPE does not correspond to available values." 1>&2

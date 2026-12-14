@@ -1,5 +1,7 @@
 package gsrs.ncats.gateway;
 
+// SB 3x ok
+
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 

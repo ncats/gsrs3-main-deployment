@@ -1,0 +1,116 @@
+package gsrs.ncats.gateway;
+
+// SB 3x ok
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponseWrapper;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.Collection;
+
+@Slf4j
+@Component
+@WebFilter(urlPatterns = "/*") // Apply to all URLs
+public class ExtraHeaderHandlingFilter extends OncePerRequestFilter {
+
+    @Autowired
+    GSRSGatewayServerConfig serverConfig;
+
+//    @Override
+//    public void init(FilterConfig filterConfig) throws ServletException {
+//        // Initialization logic
+//    }
+
+    @Override
+    public void doFilterInternal(HttpServletRequest httpRequest, HttpServletResponse httpResponse, FilterChain chain)
+            throws IOException, ServletException {
+
+        // AW: With the Zuul version of this class, the methods set the application context,
+        // Seems like maybe these servlet filters don't need that, but maybe, I don't
+        // understand how that all worked in Zuul.
+
+        // Pre-processing logic before reaching the controller
+        // System.out.println("Before processing request: " + request.getRemoteAddr());
+        String path = httpRequest.getRequestURI().substring(httpRequest.getContextPath().length());
+
+        log.trace("Doing filter -- ExtraHeaderHandlingFilter, request: " + path);
+
+        MyResponseRequestWrapper httpResponseWrapper = new MyResponseRequestWrapper(httpResponse);
+
+        // Post-processing logic after the controller has processed the request
+        // System.out.println("After processing request: " + response.getContentType());
+
+        //TODO: this could become configurable
+        if ("OPTIONS".equals(httpRequest.getMethod())) {
+            log.trace("Setting status to 200 on OPTIONS method.");
+            httpResponseWrapper.setStatus(200);
+        }
+        int status = httpResponseWrapper.getStatus();
+
+        // This section rewrites 30X redirect locations based on regex patterns
+        if (status >= 300 && status < 400) {
+            if (serverConfig.shouldRewriteLocations()) {
+                log.trace("Rewriting locations based on regex patterns.");
+                Collection<String> headerValues = httpResponseWrapper.getHeaders("Location");
+                if (headerValues != null && !headerValues.isEmpty()) {
+                    httpResponseWrapper.setHeader("Location", serverConfig.fixLocation(headerValues.stream().findFirst().get()));
+                }
+            }
+        }
+        // end section
+
+
+
+        // This section adds extra headers if needed
+        try {
+            if (serverConfig.getAddHeaders() != null) {
+                Collection<String> responseHeaderNames = httpResponseWrapper.getHeaderNames();
+                // Add those headers not already set in response.
+
+                responseHeaderNames.forEach(n -> {
+                    System.out.println("set n --> " + n );
+                });
+
+                serverConfig.fetchNewHeadersToAdd()
+                    .forEach((k,v) -> {
+                        System.out.println("config k:v --> " + k + ":" + v );
+                        // should we set ones that are empty/null?
+                        if (!responseHeaderNames.contains(k)) {
+                            System.out.println("adding k:v --> " + k + ":" + v );
+                            httpResponseWrapper.setHeader(k, v);
+                        }
+                    });
+            }
+        } catch (Exception ex) {
+            log.warn(ex.getMessage(), ex);
+        }
+        // end section
+
+        // Pass the request to the next filter in the chain or to the controller
+        chain.doFilter(httpRequest, httpResponseWrapper);
+    }
+    @Override
+    public void destroy() {
+        // Cleanup logic
+    }
+
+    // AW: Tried using the Wrapper after reading this SO; see discussion.
+    // After reading, I also changed from implementing a plain "Filter" interface
+    // to extending OncePerRequest filter.  We should evaluate if better for internal
+    // redirects?
+    // https://stackoverflow.com/questions/32829124/adding-header-in-response-in-filter/57974310
+    public class MyResponseRequestWrapper extends HttpServletResponseWrapper {
+        public MyResponseRequestWrapper(HttpServletResponse response) {
+            super(response);
+        }
+    }
+}
+

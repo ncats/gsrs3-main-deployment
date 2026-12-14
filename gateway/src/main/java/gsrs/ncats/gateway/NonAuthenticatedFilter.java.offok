@@ -1,0 +1,111 @@
+package gsrs.ncats.gateway;
+
+import jakarta.servlet.http.HttpServletResponseWrapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.web.filter.OncePerRequestFilter;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
+
+/**
+ * If the config is set to now allow non-authenticated users
+ * through this will stop any GSRS route that isn't a log in request.
+*/
+
+@Slf4j
+@WebFilter(urlPatterns = "/*") // Apply to all URLs
+@Component
+@Order(Ordered.HIGHEST_PRECEDENCE)
+public class NonAuthenticatedFilter extends OncePerRequestFilter {
+
+    @Autowired
+    private LegacyAuthenticationConfiguration authenticationConfiguration;
+
+    public boolean shouldFilter(HttpServletRequest httpRequest) {
+        String path = httpRequest.getRequestURI().substring(httpRequest.getContextPath().length());
+        log.trace("Doing filter -- SimpleFilter, request: " + path);
+
+        if(authenticationConfiguration.isAllownonauthenticated()){
+            return false;
+        }
+        if ( path.equals("/api/v1/whoami") || path.equals("/ginas/app/api/v1/whoami") ) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+    @Override
+    public void doFilterInternal(HttpServletRequest httpRequest, HttpServletResponse httpResponse, FilterChain chain)
+            throws IOException, ServletException {
+
+        String path = httpRequest.getRequestURI().substring(httpRequest.getContextPath().length());
+
+        log.trace("Doing filter -- NonAuthenticatedFilter, request: " + path);
+
+        if (!shouldFilter(httpRequest)) {
+            chain.doFilter(httpRequest, httpResponse);
+            return;
+        }
+
+        // If we are using SSO and trust that it set things correctly
+        if(authenticationConfiguration.isTrustheader()){
+            String username = httpRequest.getHeader(authenticationConfiguration.getUsernameheader());
+            if(username !=null){
+                chain.doFilter(httpRequest, httpResponse);
+                return;
+            }
+        }
+        if(notNullOrBlank(httpRequest.getHeader("auth-username")) && notNullOrBlank(httpRequest.getHeader("auth-password"))){
+            chain.doFilter(httpRequest, httpResponse);
+            return;
+        }
+        if(notNullOrBlank(httpRequest.getHeader("auth-token"))){
+            chain.doFilter(httpRequest, httpResponse);
+            return;
+        }
+
+        // If we get here we have a problem.
+
+        String email = authenticationConfiguration.getSysadminEmail();
+        String message;
+        if (email == null) {
+            message = "You are not authorized to see this resource. Please contact an administrator to be granted access.";
+        } else {
+            message = "You are not authorized to see this resource. Please contact " +
+                    email
+                    + " to be granted access.";
+        }
+        MyResponseRequestWrapper httpResponseWrapper = new MyResponseRequestWrapper(httpResponse);
+        boolean is401 = true;
+        try {
+            httpResponseWrapper.setStatus(401);
+            httpResponseWrapper.setContentType("application/json");
+            httpResponseWrapper.getWriter().println("{\"status\" : \"401\", \"message\" : \"" + message + "\"}");
+            httpResponseWrapper.flushBuffer(); // Ensure the response is sent
+            is401=true;
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private static boolean notNullOrBlank(String s){
+        return s !=null && !s.trim().isEmpty();
+    }
+
+    public class MyResponseRequestWrapper extends HttpServletResponseWrapper {
+        public MyResponseRequestWrapper(HttpServletResponse response) {
+            super(response);
+        }
+    }
+}
+
+
+

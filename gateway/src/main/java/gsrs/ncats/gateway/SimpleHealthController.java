@@ -15,9 +15,8 @@ public class SimpleHealthController {
 
     public static class Status{
         public static Status INSTANCE = new Status();
-
+        public String service= "gateway";
         public String status= "UP";
     }
-
 
 }

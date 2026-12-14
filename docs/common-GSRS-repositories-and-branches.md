@@ -1,11 +1,11 @@
 
 # Common GSRS repositories and branches
 
-**IMPORTANT NOTE**: As we create GSRS 3.3.0 we are changing our workflow. The short version is that we transitioned so that most all of our branches have a `master` branch where release-ready code will reside and a `development` branch where we will push new feature branches for the upcoming version.  Currently several modules still use name `starter` as the default branch.  In the near future those will be changed to `master`.
+**IMPORTANT NOTE**: As we create GSRS 3.3.0 we are changing our workflow. The short version is that we transitioned so that most all of our branches have a) the `master` branch where release-ready code will reside and b) the `development` branch where we will push new feature branches for the upcoming version.  Currently several modules still use name `starter` as the default branch.  In the near future those will also be changed to `master`.
 
-People just wanting to install and run GSRS should use the [gsrs3-main-deployment](https://github.com/ncats/gsrs3-main-deployment).  When you run the services in the deployment, the Maven program will automatically download dependencies from Maven Central.   
+For 3.2.0, people just wanting to install and run GSRS should use the [gsrs3-main-deployment](https://github.com/ncats/gsrs3-main-deployment). When you run the services in the deployment, the Maven program will automatically download dependencies from Maven Central.   
 
-Those wanting to tinker with the code should clone or pull code from Github.
+For Prerelease 3.3.0, please clone or pull module dependencies from the Github `development` branch. 
 
 If you want code that corresponds to a specific version, use a TAG to accomplish that. For example, clone the default branch but then do:
 

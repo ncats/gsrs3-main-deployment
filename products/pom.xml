@@ -5,24 +5,27 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.18</version>
+        <version>4.1.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>gov.nih.ncats</groupId>
     <artifactId>products</artifactId>
-    <version>3.2.0</version>
+    <version>3.3.0-SNAPSHOT</version>
 
     <name>products</name>
     <description>GSRS Product Microservies Spring Boot</description>
     <properties>
-        <java.version>8</java.version>
+        <java.version>17</java.version>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.source>17</maven.compiler.source>
         <with.packaging>war</with.packaging>
         <with.fork>true</with.fork>
-        <spring-cloud.version>2021.0.8</spring-cloud.version>
-        <gsrs.product.version>3.2.0</gsrs.product.version>
-        <gsrs.starter.version>3.2.0</gsrs.starter.version>
-        <gsrs.substance.version>3.2.0</gsrs.substance.version>
-        <log4j2.version>2.17.2</log4j2.version>
+        <spring-cloud.version>2025.1.2</spring-cloud.version>
+
+        <gsrs.product.version>3.3.0-SNAPSHOT</gsrs.product.version>
+        <gsrs.starter.version>3.3.0-SNAPSHOT</gsrs.starter.version>
+        <gsrs.substance.version>3.3.0-SNAPSHOT</gsrs.substance.version>
+        <log4j2.version>2.22.1</log4j2.version>
         <mariadb.version>1.5.7</mariadb.version>
         <mysql.version>8.0.26</mysql.version>
         <oracle-database.version>19.8.0.0</oracle-database.version>
@@ -137,7 +140,6 @@
             <groupId>gov.nih.ncats</groupId>
             <artifactId>gsrs-module-products-spring-boot-starter</artifactId>
             <version>${gsrs.product.version}</version>
-            <type>pom</type>
         </dependency>
 
         <dependency>
@@ -172,13 +174,38 @@
     </dependencyManagement>
 
     <build>
+        <defaultGoal>package</defaultGoal>
         <finalName>${project.artifactId}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>4.1.0</version>
+                <executions>
+                    <execution>
+                        <id>build-info</id>
+                        <goals>
+                            <goal>build-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
                 <configuration>
-                    <fork>${with.fork}</fork>
+                    <outputDirectory>target</outputDirectory>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                    <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
             <plugin>
@@ -192,7 +219,6 @@
             </plugin>
         </plugins>
     </build>
-
     <repositories>
         <repository>
             <id>central-repo1-maven2</id>
@@ -211,6 +237,26 @@
                 <enabled>true</enabled>
             </snapshots>
         </repository>
+        <repository>
+            <id>spring-snapshots</id>
+            <name>Spring Snapshots</name>
+            <url>https://repo.spring.io/snapshot</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
     </repositories>
-
+    <pluginRepositories>
+        <pluginRepository>
+            <id>spring-snapshots</id>
+            <name>Spring Snapshots</name>
+            <url>https://repo.spring.io/snapshot</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+        </pluginRepository>
+    </pluginRepositories>
 </project>

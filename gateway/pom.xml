@@ -5,27 +5,41 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.18</version>
+        <version>4.1.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>gov.nih.ncats</groupId>
     <artifactId>gateway</artifactId>
-    <version>3.2.0</version>
+    <version>3.3.0-SNAPSHOT</version>
     <name>gateway</name>
     <description>GSRS 3 gateway</description>
 
     <properties>
-        <java.version>8</java.version>
+        <java.version>17</java.version>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.source>17</maven.compiler.source>
         <with.packaging>war</with.packaging>
         <with.fork>true</with.fork>
-        <spring-cloud.version>2021.0.8</spring-cloud.version>
-        <gsrs.starter.version>3.2.0</gsrs.starter.version>
+        <spring-cloud.version>2025.1.2</spring-cloud.version>
+        <gsrs.starter.version>3.3.0-SNAPSHOT</gsrs.starter.version>
         <ncats-common.version>0.3.6</ncats-common.version>
-        <gsrs-services-common.version>1.0</gsrs-services-common.version>
-        <log4j2.version>2.17.2</log4j2.version>
+        <gsrs-services-common.version>1.2-SNAPSHOT</gsrs-services-common.version>
+        <log4j2.version>2.22.1</log4j2.version>
     </properties>
 
     <packaging>${with.packaging}</packaging>
+
+    <distributionManagement>
+        <snapshotRepository>
+            <id>central</id>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>central</id>
+            <url>https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/</url>
+        </repository>
+    </distributionManagement>
+
 
     <dependencies>
         <dependency>
@@ -39,23 +53,42 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-netflix-zuul</artifactId>
-            <version>2.2.10.RELEASE</version>
+            <artifactId>spring-cloud-starter-gateway-server-webmvc</artifactId>
         </dependency>
-        <!-- Disabled because of problems on embedded Tomcat, seems to work in single Tomcat  -->
-        <!--        <dependency>-->
-        <!--            <groupId>org.springframework.cloud</groupId>-->
-        <!--            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>-->
-        <!--        </dependency>-->
-
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-restclient</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-websocket</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- dependency>
+        <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency -->
+        <!-- dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-zookeeper-config</artifactId>
+        </dependency -->
+        <!-- dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-zookeeper-discovery</artifactId>
+        </dependency -->
+        <!-- dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-feign</artifactId>
+            <version>1.4.7.RELEASE</version>
+        </dependency -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -66,6 +99,15 @@
                     <artifactId>junit-vintage-engine</artifactId>
                 </exclusion>
             </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-cache</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId>
+            <artifactId>caffeine</artifactId>
+<!--            <version>3.1.8</version>-->
         </dependency>
         <dependency>
             <groupId>com.github.zeldigas</groupId>
@@ -97,13 +139,80 @@
     </dependencyManagement>
 
     <build>
+        <defaultGoal>package</defaultGoal>
         <finalName>${project.artifactId}</finalName>
+
+
         <plugins>
+            <!-- Experimenting with this plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.6.3</version> <!-- Use the latest stable version -->
+                <executions>
+                    <execution>
+                        <id>enforce-strict-rules</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                      </execution>
+                </executions>
+                <!--
+                    mvn enforcer:enforce
+                    Move configuration to execution if you prefer eval. run time.
+                -->
+                <configuration>
+                    <rules>
+                        <!-- 1. Force strict environment versions -->
+                        <requireMavenVersion>
+                            <version>[3.8.0,)</version>
+                            <message>Build requires Maven 3.8.0 or higher!</message>
+                        </requireMavenVersion>
+                        <requireJavaVersion>
+                            <version>[17,)</version>
+                            <message>Build requires Java 17 or higher!</message>
+                        </requireJavaVersion>
+<!--                        <requireReleaseDeps>-->
+<!--                            <message>No Snapshots Allowed!</message>-->
+<!--                            <searchTransitive>true</searchTransitive>-->
+<!--                        </requireReleaseDeps>-->
+                        <banDuplicatePomDependencyVersions/>
+                        <!-- Enforce exact matching versions across the entire graph -->
+<!--                        <dependencyConvergence/>-->
+                    </rules>
+                    <!-- Fail the build immediately if any rule is broken -->
+                    <fail>true</fail>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>4.1.0</version>
+                <executions>
+                    <execution>
+                        <id>build-info</id>
+                        <goals>
+                            <goal>build-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
                 <configuration>
-                    <fork>${with.fork}</fork>
+                    <outputDirectory>target</outputDirectory>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                    <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
             <plugin>
@@ -117,7 +226,6 @@
             </plugin>
         </plugins>
     </build>
-
     <repositories>
         <repository>
             <id>central-repo1-maven2</id>
@@ -141,6 +249,26 @@
             <name>Spring Milestones</name>
             <url>https://repo.spring.io/milestone</url>
         </repository>
+        <repository>
+            <id>spring-snapshots</id>
+            <name>Spring Snapshots</name>
+            <url>https://repo.spring.io/snapshot</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
     </repositories>
-
+    <pluginRepositories>
+        <pluginRepository>
+            <id>spring-snapshots</id>
+            <name>Spring Snapshots</name>
+            <url>https://repo.spring.io/snapshot</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+        </pluginRepository>
+    </pluginRepositories>
 </project>
