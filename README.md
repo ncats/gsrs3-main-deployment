@@ -12,7 +12,7 @@
 - GSRS modules have not been published to Maven. At this point you need to build them from Github.
 -  Use the `development` branches of those modules when you build them.
 - The Frontend Angular UI now uses Angular version 21.
-    - See this file [file](/gsrs3-main-deployment/blob/gsrs_3.3.0_prerelease/deployment-extras/scripts/bin/npm_run_gsrs_frontend.sh) on how to run in development mode.
+    - See this file [file](/blob/gsrs_3.3.0_prerelease/deployment-extras/scripts/bin/npm_run_gsrs_frontend.sh) on how to run in development mode.
     - Alternatively, see this [first file)]/(/gsrs3-main-deployment/blob/gsrs_3.3.0_prerelease/deployment-extras/scripts/bin/mvn_run_frontend_package.sh) on how to package the service locally; and this [second file)]/gsrs3-main-deployment/blob/gsrs_3.3.0_prerelease/deployment-extras/scripts/bin/mvn_run_frontend_war.sh) on how to run the service locally. 
 
 // ============ //
